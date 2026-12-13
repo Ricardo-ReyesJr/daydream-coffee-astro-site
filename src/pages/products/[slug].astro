@@ -1,32 +1,114 @@
 ---
-import Layout from
-"../../layouts/Layout.astro";
-import {products} from
-"../../data/products";
+import Layout from "../../layouts/Layout.astro";
+import { products } from "../../data/products";
 
-export function getStaticPath() {
-    return products.map((product) => ({
-        params: { slug: product.slug },
-        props: { product },
-    }));
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
 }
 
-const { product } = Astro.props;
-const related = products
-    .filter((p) => p.slug !== product.slug)
-    .slice(0, 3);
+const { product } = Astro.props as {
+  product: (typeof products)[number];
+};
+
+const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 ---
 
-<Layout
-    title={`${product.name} - Daydream Coffee`}
->
+<Layout title={`${product.name} - Daydream Coffee`}>
+  <main class="container">
+    <section class="product-detail">
+      <img class="main-photo" src={product.img} alt={product.alt} />
 
-    <main class="container">
-        <section class="product-detail">
-            <img
-                class="main-photo"
-                src={product.img}
-                alt={product.alt}
-    />
+      <div>
+        <div class="pill-row">
+          {product.badge.map(([label, style]) => (
+            <span class={`pill ${style}`}>{label}</span>
+          ))}
+        </div>
+        <h1>{product.name}</h1>
+        <div class="price">${product.price}</div>
+        <p class="desc">{product.desc}</p>
+        <ul class="facts">
+          {product.facts.map(([label, value]) => (
+            <li>
+              <strong>{label}:</strong>
+              {value}
+            </li>
+          ))}
+        </ul>
 
-    
+        <div class="field">
+          <label for="grind">Grind</label>
+          <select id="grind">
+            <option>Whole Bean</option>
+            <option>Espresso</option>
+            <option>Filter</option>
+            <option>French Press</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Quantity</label>
+          <div class="qty-row">
+            <button
+              class="qty-btn"
+              data-qty-minus
+              aria-label="Decrease quantity"
+            >
+              -
+            </button>
+            <span class="qty-display" id="qty-display">
+              1
+            </span>
+            <button
+              class="qty-btn"
+              data-qty-plus
+              aria-label="Increase quantity"
+            >
+              +
+            </button>
+            <input type="hidden" id="qty-value" value="1" />
+          </div>
+        </div>
+        <button
+          class="btn btn-block"
+          data-add-to-cart
+          data-id={product.slug}
+          data-name={product.name}
+          data-price={product.price}
+          data-img={product.img}
+        >
+          Add to Cart - ${product.price}
+        </button>
+        <p style="margin-top:12px;">
+          <a href="/">Back to the shop</a>
+        </p>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">You may also like</h2>
+      <div class="product-grid">
+        {related.map((p) => (
+          <div class={`product-card ${p.card}`}>
+            <div class="card-top">
+              <span class="pill-row">
+                {p.badge.map(([badgeLabel, badgeStyle]) => (
+                  <span class={`pill ${badgeStyle}`}>{badgeLabel}</span>
+                ))}
+              </span>
+              <span class="price">${p.price}</span>
+            </div>
+            <a href={`/products/${p.slug}`}>
+              <img src={p.img} alt={p.alt} />
+            </a>
+            <a href={`/products/${p.slug}`}>
+              <h3>{p.name}</h3>
+            </a>
+            <p class="notes">{p.notes}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>
