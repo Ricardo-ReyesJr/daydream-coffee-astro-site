@@ -1,0 +1,32 @@
+---
+import Layout from
+"../../layouts/Layout.astro";
+import {products} from
+"../../data/products";
+
+export function getStaticPath() {
+    return products.map((product) => ({
+        params: { slug: product.slug },
+        props: { product },
+    }));
+}
+
+const { product } = Astro.props;
+const related = products
+    .filter((p) => p.slug !== product.slug)
+    .slice(0, 3);
+---
+
+<Layout
+    title={`${product.name} - Daydream Coffee`}
+>
+
+    <main class="container">
+        <section class="product-detail">
+            <img
+                class="main-photo"
+                src={product.img}
+                alt={product.alt}
+    />
+
+    

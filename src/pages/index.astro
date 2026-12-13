@@ -1,16 +1,136 @@
 ---
+import Layout from "../layouts/Layout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Daydream Coffee - Small-batch coffee, brewed for dayreamers">
+	<main class="container">
+
+	<!-- Featured products -->
+	<section class="hero">
+		<div>
+			<div class="pill-row">
+				<span class="pill pill-pink">New</span>
+				<span class="pill pill-blue">Bundle</span>
+			</div>
+			<h1>Tasting Trio Box</h1>
+			<div class="price">$42</div>
+			<p class="lede">Try three fan favorite coffees - one bundle, three flavors.</p>
+			<div class="hero-action">
+				<a class="btn" href="/products/trio-box">Shop the Trio &rarr;</a>
+				<button class="btn btn-light" data-add-to-cart data-id="trio-box" data-name="Tasting Trio Box" data-price="42" data-img="/img/trio-box.webp">Add to Cart</button>
+			</div>
+		</div>
+		<a href="/products/trio-box"><img src="/img/trio-box.webp" alt="Three Daydream Coffee bags: Chiapas, Oaxaca, and Espresso"></a>
+	</section>
+
+	<!--Bestsellers -->
+	<section id="bestsellers">
+		<h2 class="section-title">Bestsellers</h2>
+		<p class="section-sub">Our most loved coffees, ready to brew</p>
+		<div class="product-grid">
+
+			<div class="product-card card-cream">
+				<div class="card-top">
+					<span class="pill-row"><span class="pill pill-pink">New</span><span class="pill pill-blue">Bundle</span></span>
+					<span class="price">$42</span>
+				</div>
+				<a href="/products/trio-box"><img src="/img/trio-box.webp" alt="Tasting Trio Box" /></a>
+				<a href="/products/trio-box"><h3>Tasting Trio Box</h3></a>
+				<p class="notes">Chiapas &middot; Oaxaca &middot; Expresso</p>
+				<button class="btn card-add" data-add-to-cart data-id="trio-box" data-name="Tasting Trio Box" data-price="42" data-img="/img/trio-box.webp">Add to Cart</button>
+			</div>
+			<div class="product-card card-blue">
+				<div class="card-top">
+					<span class="pill-row"><span class="pill">New</span></span>
+					<span class="price">$18</span>
+				</div>
+				<a href="/products/chiapas">
+				<img src="/img/bag-blue.webp" alt="Chiapas Single Origin bag" /></a>
+				<a href="/products/chiapas"><h3>Chiapas Single Origin</h3></a>
+				<p class="notes">Light &middot; Fruity &middot; Bright</p>
+				<button class="btn card-add" data-add-to-cart data-id="chiapas" data-name="Chiapas Single Origin" data-price="18" data-img="/img/bag-blue.webp">Add to Cart</button>
+			</div>
+			<div class="product-card card-pink">
+				<div class="card-top">
+					<span class="pill-row">
+						<span class="pill">Limited edition</span>
+						<span class="pill">Single Origin</span>
+					</span>
+					<span class="price">$18</span>
+				</div>
+				<a href="/products/oaxaca">
+				<img src="/img/bag-pink.webp" alt="Oaxaca Single Origin bag" /></a>
+				<a href="/products/oaxaca"><h3>Oaxaca Single Origin</h3></a>
+				<p class="notes">Smooth &middot; Chocolate &middot Nutty</p>
+				<button class="btn card-add" data-add-to-card data-id="oaxaca" data-name="Oaxaca Single Origin" data-price="18" data-img="/img/bag-pink.webp">Add to Cart</button>
+			</div>
+			<div class="product-card card-blue">
+				<div class="card-top">
+					<span class="pill-row"><span class="pill">New</span></span>
+					<span class="price">$16</span>
+				</div>
+				<a href="/products/expresso">
+				<img src="/img/bag-blue.webp" alt="Espresso Blend bag" /></a>
+				<a href="/products/espresso"><h3>Espresso Blend</h3></a>
+				<p class="notes">Bold &middot; Roasted &middot; Balanced</p>
+				<button class="btn card-add" data-add-to-cart data-id="espresso" data-name="Espresso Blend" data-price="16" data-img="/img/bag-blue.webp">Add to Cart</button>
+			</div>
+			<div class="product-card card-cream">
+				<div class="card-top">
+					<span class="pill-row"><span class="pill">New</span></span>
+					<span class="price">$24</span>
+				</div>
+				<a href="/products/cold-brew">
+				<img src="/img/cold-brew-kit.webp" alt="Cold Brew Kit" /></a>
+				<a href="/products/cold-brew"><h3>Cold Brew Kit</h3></a>
+				<p class="notes">Smooth &middot Sweet &middot Low acid</p>
+				<button class="btn card-add" data-add-to-cart data-id="cold-brew" data-name="Cold Brew Kit" data-price="24" data-img="/img/cold-brew-kit.webp">Add to Cart</button>
+			</div>
+			<div class="product-card card-pink">
+				<div class="card-top">
+					<span class="pill-row">
+						<span class="pill">Single Origin</span></span>
+					<span class="price">$15</span>
+				</div>
+				<a href="/products/decaf">
+				<img src="/img/bag-pink.webp" alt="Decaf Single Origin bag" /></a>
+				<a href="/products/decaf"><h3>Decaf Single Origin</h3></a>
+				<p class="notes">Cocoa &middot; Graham &middot; Caramel</p>
+				<button class="btn card-add" data-add-to-cart data-id="decaf" data-name="Decaf Single Origin" data-price="15" data-img="/img/bag-pink.webp">Add to Cart</button>
+			</div>
+			</div>
+			</section>
+
+			<!-- About section -->
+			 <section id="about" style="margin-bottom:56px">
+				<h2 class="section-title">From Chiapas &amp; Oaxaca to your cup</h2>
+				<p class="section-sub" style="max-width:640px;margin-left:auto;margin-right:auto;">Daydream Coffee starts with single-origin beans grown by small farms in Chiapas and Oaxaca, Mexico. We roast in small batches, so every bag tastes like the place it came from - bright and fruity from Chiapas, smooth and chocolatey from Oaxaca.</p>
+			 </section>
+
+			 <!-- Learn more -->
+			  <section id="learn" style="margin-bottom:56px;">
+				<h2 class="section-title">Brew It Right</h2>
+				<p class="section-sub">Three little things that make a big difference</p>
+				<div class="product-grid">
+					<div class="product-card card-blue">
+						<h3>Grind fresh</h3>
+						<p class="notes">
+							Grind right before you brew. Whole beans stay fresh for weeks; ground coffee goes stale in days.
+						</p>
+					</div>
+					<div class="product-card card-pink">
+						<h3>Weigh your coffee</h3>
+						<p class="notes">
+							Start with 1 gram of coffee for every 16 grams of water - about 2 tablespoons per cup.
+						</p>
+					</div>
+					<div class="product-card card-cream">
+						<h3>Use hot, not boiling water</h3>
+						<p class="notes">
+							Around 200&deg;F is the sweet spot. Boiling water scorches the good flavors right out.
+						</p>
+					</div>
+				</div>
+			  </section>
+	</main>
+</Layout>

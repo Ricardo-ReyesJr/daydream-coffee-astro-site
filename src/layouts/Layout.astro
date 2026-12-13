@@ -1,0 +1,62 @@
+---
+interface Props {
+    title?: string;
+}
+const { title = "Daydream Cofee - Small-batch coffee, brewed for daydreamers" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewpoint" content="width-device-width, initial-scale=1.0" />
+        <title>{title}</title>
+        <meta name="description" content="Daydream coffee: Small-batch single coffe from Chiapas and Oaxaca, Mexico." />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+    <body>
+
+        <header class="site-header">
+            <a class="logo" href="/">
+            <svg width="56" height="40" viewbox="0 0 64 44" fill="none" stroke="#1f2a5c" stroke-width="2 stroke-linecap=round" stoke-linejoint="round" aria-hidden="true">
+                 <path d="M20 34a9 9 0 0 1-1.2-17.9A13 13 0 0 1 43 10a10 10 0 0 1 10 10c4.6.9 8 4.9 8 9.6A7.4 7.4 0 0 1 53.6 37H20z" fill="#dce9f7"/>
+      <path d="M18 42h34" stroke-width="2.5"/>
+            </svg>
+            <span class="logo-words"><span>Daydream</span><span>Coffee</span></span>
+            </a>
+            <nav class="main-nav">
+                <a href="/" class="active">Shop</a>
+                <a href="/#bestsellers">Bestsellers</a>
+                <a href="/#about">About</a>
+                <a href="/#learn">Learn</a>
+            </nav>
+            <a class="cart-link" href="/cart" aria-label="view your shopping cart">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1f2a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1.6" fill="#1f2a5c" stroke="none"/>
+      <circle cx="19" cy="21" r="1.6" fill="#1f2a5c" stroke="none"/>
+      <path d="M1 1h4l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 6H6"/>
+    </svg>
+    <span class="cart-count hidden">0</span>
+            </a>
+        </header>
+
+        <main class="container">
+            <slot />
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-links">
+                <a href="/">Shop</a>
+                <a href="/#about">About</a>
+                <a href="/#learn">Learn</a>
+                <a href="/cart">Cart</a>
+                <a href="mailto:hello@daydreamcoffee.co">Wholesale</a>
+            </div>
+            <p>Free shipping on orders $40+ &nbsp; &middot; &nbsp; Easy returns &nbsp; &middot; &nbsp; Customer Support: hello@daydreamcoffee.co</p>
+            <p>&copy 2026 Daydream Coffee. Brewed for daydreamers.</p>
+        </footer>
+
+        <div class="toast" id="toast" role="status"></div>
+        <script is:inline src="/cart.js"></script>
+    </body>
+</html>
