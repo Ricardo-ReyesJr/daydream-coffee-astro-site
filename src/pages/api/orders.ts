@@ -22,7 +22,16 @@ function badRequest(message: string) {
 }
 
 export const POST: APIRoute = async ({ request }) => {
-    let body: {items?: OrderItem[] };
+    let body: {
+        items?: OrderItem[];
+        customer?: {
+            name?: string;
+            email?: string;
+            address?: string;
+            city?: string;
+            zip?: string;
+        };
+    };
 
     try {
         body = await request.json();
@@ -32,6 +41,22 @@ export const POST: APIRoute = async ({ request }) => {
 
     if (!body.items || body.items.length === 0) {
         return badRequest("Cart is empty.");
+    }
+
+    const customer = body.customer;
+    if (
+        !customer ||
+        !customer.name ||
+        !customer.email ||
+        !customer.address ||
+        !customer.city ||
+        !customer.zip
+    ) {
+        return badRequest("Missing customer details.");
+    }
+
+    if (!customer.email.includes("@")) {
+        return badRequest("Invalid email address.");
     }
 
     const lines = [];
@@ -69,6 +94,7 @@ export const POST: APIRoute = async ({ request }) => {
     const order = {
         id: "DC-" + Date.now().toString(36).toUpperCase(),
         createdAt: new Date().toISOString(),
+        customer,
         lines,
         subtotal,
     };

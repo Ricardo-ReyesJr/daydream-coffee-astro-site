@@ -1,0 +1,163 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Checkout - Daydream Coffee">
+  <main class="container">
+    <h1 class="section-title" style="text-align:left;margin-top:32px;">
+      Checkout
+    </h1>
+
+    <div class="demo-note">
+      <strong>Demo checkout.</strong> No real payment is processed. Please do
+      not enter real card details.
+    </div>
+
+    <div class="checkout-grid">
+      <form id="checkout-form">
+        <div class="field">
+          <label for="co-name">Full name</label>
+          <input
+            type="text"
+            id="co-name"
+            name="name"
+            required
+            autocomplete="name"
+            placeholder="Jane Daydreamer"
+          />
+        </div>
+        <div class="field">
+          <label for="co-email">Email</label>
+          <input
+            type="email"
+            id="co-email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="jane@example.com"
+          />
+        </div>
+        <div class="field">
+          <label for="co-address">Street address</label>
+          <input
+            type="text"
+            id="co-address"
+            name="address"
+            required
+            autocomplete="street-address"
+            placeholder="123 Cloud Street"
+          />
+        </div>
+        <div class="field">
+          <label for="co-city">City</label>
+          <input
+            type="text"
+            id="co-city"
+            name="city"
+            required
+            autocomplete="address-level2"
+            placeholder="Apple Valley"
+          />
+        </div>
+        <div class="field">
+          <label for="co-zip">Zip code</label>
+          <input
+            type="text"
+            id="co-city"
+            name="zip"
+            required
+            autocomplete="postal-code"
+            placeholder="90210"
+            inputmode="numeric"
+          />
+        </div>
+        <div class="field">
+          <label for="co-card-name">
+            Name on card{" "}
+            <span style="color:var(--muted);font-weight:400;">
+              (demo - no real card)
+            </span>
+          </label>
+          <input
+            type="text"
+            id="co-card-name"
+            name="card-name"
+            required
+            placeholder="Jane Daydreamer"
+          />
+        </div>
+        <div class="field">
+          <label for="co-card">
+            Card number
+            <span style="color:var(--muted);font-weight:400;">
+              (demo - no real card)
+            </span>
+          </label>
+          <input
+            type="text"
+            id="co-card"
+            name="card"
+            required
+            inputmode="numeric"
+            placeholder="4242 4242 4242 4242"
+            maxlength="19"
+          />
+        </div>
+        <div
+          class="field"
+          style="display:grid;grid-template-columns:1fr 1fr;gap:16px;"
+        >
+          <div>
+            <label for="co-exp">Expiry</label>
+            <input
+              type="text"
+              id="co-exp"
+              name="exp"
+              required
+              placeholder="MM / YY"
+              maxlength="7"
+            />
+          </div>
+          <div>
+            <label for="co-cvc">CVC</label>
+            <input
+              type="text"
+              id="co=cvc"
+              name="cvc"
+              required
+              placeholder="123"
+              maxlength="4"
+              inputmode="numeric"
+            />
+          </div>
+        </div>
+        <button class="btn btn-block" type="submit">
+          Place Order
+        </button>
+        <p style="margin-top:12px;">
+          <a href="/cart">&larr; Back to cart</a>
+        </p>
+      </form>
+
+      <div class="order-box" id="order-box">
+        <h2>Your order</h2>
+        <div id="order-summary"></div>
+      </div>
+    </div>
+
+    <div class="confirmation" id="confirmation" style="display:none;">
+      <div class="big-cloud">&#9729;</div>
+      <h1>Thank you for your order!</h1>
+      <p>
+        Your order <strong id="order-numbewr"></strong>is confirmed.
+      </p>
+      <p>
+        We will roast your cofee fresh and send you a shipping confirmation by
+        email. Sweet dreams - and even sweeter coffee.
+      </p>
+      <a class="btn" href="/shop">
+        Keep shopping
+      </a>
+    </div>
+  </main>
+</Layout>

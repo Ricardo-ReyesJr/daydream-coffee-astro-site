@@ -1,3 +1,5 @@
+import { email } from "astro:schema";
+
 /* Daydream Coffee — shared cart logic.
    Plain JavaScript, no libraries. Cart lives in localStorage so it
    survives page changes. Shared by every page on the site. */
@@ -191,7 +193,7 @@
     if (!summary) return; /* not the checkout page */
     var cart = getCart();
     if (cart.length === 0) {
-      summary.innerHTML = '<p>Your cart is empty. <a href="index.html">Back to the shop</a></p>';
+      summary.innerHTML = '<p>Your cart is empty. <a href="/shop">Back to the shop</a></p>';
       return;
     }
     var html = "";
@@ -207,19 +209,71 @@
 
   var checkoutForm = document.getElementById("checkout-form");
   if (checkoutForm) {
-    checkoutForm.addEventListener("submit", function (e) {
+    checkoutForm.addEventListener("submit", async function (e) {
       e.preventDefault();
-      var orderNo = "DD-" + Math.floor(100000 + Math.random() * 900000);
-      var conf = document.getElementById("confirmation");
-      var num = document.getElementById("order-number");
-      if (num) num.textContent = orderNo;
-      checkoutForm.style.display = "none";
-      var summaryWrap = document.getElementById("order-box");
-      if (summaryWrap) summaryWrap.style.display = "none";
-      if (conf) conf.style.display = "block";
-      saveCart([]);
-      updateBadge();
-      window.scrollTo(0, 0);
+
+      var cart = getCart();
+      if (cart.length === 0) {
+        showToast("Your cart is empty");
+        return;
+      }
+
+      var button = checkoutForm.querySelector(
+        'button[type="submit"]'
+      );
+      button.disabled = true;
+      button.textContent = "Place order...";
+
+      var payload = {
+        customer: {
+          name: document.getElementById("co-name").value,
+          email: document.getElementById("co-email").value,
+          address: document.getElementById("co-address").value,
+          city: document.getElementById("co-city").value,
+          zip: document.getElementById("co-zip").value
+        },
+        items: cart.map(function (item) {
+          return {
+            id: item.id,
+            qty: item.qty,
+            variant: item.variant || ""
+          };
+        }) 
+      };
+
+      try {
+        var res = await fetch("/api/orders", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload) 
+        });
+        var data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          throw new error(
+            data.error || "Order failed."
+          );
+        }
+
+        var conf = document.getElementById("confirmation");
+        var num = document.getElementById("order-number");
+        if (num) num.textContent = data.orderId;
+        checkoutForm.style.display = "none";
+        var summaryWrap = document.getElementById("order-box");
+        if (summaryWrap) {
+          summaryWrap.style.display = "none"
+        }
+        if (conf) conf.style.display = "block";
+        saveCart([]);
+        updateBadge();
+        window.scrollTo(0, 0);
+      } catch (err) {
+        showToast(err.message);
+        button.disabled = false;
+        button.textContent = "Place Order";
+      }
     });
   }
 
