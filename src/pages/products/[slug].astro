@@ -23,7 +23,7 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
       <div>
         <div class="pill-row">
-          {product.badge.map(([label, style]) => (
+          {product.badges.map(([label, style]) => (
             <span class={`pill ${style}`}>{label}</span>
           ))}
         </div>
@@ -93,7 +93,7 @@ const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
           <div class={`product-card ${p.card}`}>
             <div class="card-top">
               <span class="pill-row">
-                {p.badge.map(([badgeLabel, badgeStyle]) => (
+                {p.badges.map(([badgeLabel, badgeStyle]) => (
                   <span class={`pill ${badgeStyle}`}>{badgeLabel}</span>
                 ))}
               </span>

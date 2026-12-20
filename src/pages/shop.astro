@@ -6,15 +6,34 @@ import { products } from "../data/products";
 <Layout title="shop - Daydream Coffee">
   <main class="container">
     <h1 class="section-title">Shop all coffee</h1>
-    <div class="products-grid">
+    <div class="product-grid">
       {products.map((p) => (
-        <div class="card-top">
-          <span class="pill-row">
-            {p.badges.map(([badgeLabel, badgeStyle]) => (
-              <span class={`pill ${badgeStyle}`}>{badgeLabel}</span>
-            ))}
-          </span>
-          <span class="price">${p.price}</span>
+        <div class={`product-card ${p.card}`}>
+          <div class="card-top">
+            <span class="pill-row">
+              {p.badges.map(([badgeLabel, badgeStyle]) => (
+                <span class={`pill ${badgeStyle}`}>{badgeLabel}</span>
+              ))}
+            </span>
+            <span class="price">${p.price}</span>
+          </div>
+          <a href={`/products/${p.slug}`}>
+            <img src={p.img} alt={p.alt} />
+          </a>
+          <a href={`/products/${p.slug}`}>
+            <h3>{p.name}</h3>
+          </a>
+          <p class="notes">{p.notes}</p>
+          <button
+            class="btn card-add"
+            data-add-to-cart
+            data-id={p.slug}
+            data-name={p.name}
+            data-price={p.price}
+            data-img={p.img}
+          >
+            Add to Cart
+          </button>
         </div>
       ))}
     </div>
