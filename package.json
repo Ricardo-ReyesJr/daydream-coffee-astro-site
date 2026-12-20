@@ -12,6 +12,11 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/netlify": "^8.2.15",
+    "@astrojs/node": "^11.2.1",
     "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
   }
 }
