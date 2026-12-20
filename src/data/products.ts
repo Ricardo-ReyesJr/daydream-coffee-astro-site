@@ -5,7 +5,7 @@ export const products = [{
     img: "/img/trio-box.webp",
     alt: "Tasting Trio Box - three Daydream Coffee bags",
     card: "card-cream",
-    badge: [["new", "pill-pink",],["Bundle", "pill-blue"]],
+    badges: [["new", "pill-pink",],["Bundle", "pill-blue"]],
     notes: "Chiapas - Oaxaca - Espresso",
     desc: "Three of our most-loved coffees in one box: bright Chiapas, smooth Oaxaca, and out bold Espresso Blend.One bundle, three flavors - the easiest way to find your favorite.",
     facts: [
@@ -22,7 +22,7 @@ export const products = [{
         img: "/img/bag-blue.webp",
         alt: "Chiapas Single Origin coffee bag",
         card: "card-blue",
-        badge: [["New",""], ["Single Origin", "pill-blue"]],
+        badges: [["New",""], ["Single Origin", "pill-blue"]],
         notes: "Light - Fruity - Bright",
         desc: "Grown in the highlands of Chiapas, Mexico, this light roast is bright and fruity -  the kind of cup that wakes you up smiling. Washed process, small-lot harvest.",
         facts: [
@@ -41,7 +41,7 @@ export const products = [{
         img: "/img/bag-pink.webp",
         alt: "Oaxaca Single Origin coffee bag",
         card: "card-pink",
-        badge: [["Limited edition", ""], ["Single origin", "pill-blue"]],
+        badges: [["Limited edition", ""], ["Single origin", "pill-blue"]],
         notes: "Smooth = Chocolate - Nutty",
         desc: "A limited-edition lot from small farms in Oaxaca, Mexico. Smooth and Chocolatey with a nutty finish - our coziest cup, and it sells out fast when the harvest is gone.",
         facts: [
@@ -60,7 +60,7 @@ export const products = [{
         img: "/img/bag-blue.webp",
         alt: "Espresso Blend coffee bag",
         card: "card-blue",
-        badge: [["New", ""]],
+        badges: [["New", ""]],
         notes: "Bold - Roasted - Balanced",
         desc: "Our house espresso blend - bold, syrup, and balanced. Dark chocolate and molasses with a toasted hazelnut finish. Built for espresso machines, but just as good as a strong drip.",
         facts: [
@@ -78,7 +78,7 @@ export const products = [{
         img: "/img/cold-brew-kit.webp",
         alt: "Cold Bew Kit - coffee bag, glass bottle and iced cold brew",
         card: "card-cream",
-        badge: [["New", ""]],
+        badges: [["New", ""]],
         notes: "Smooth - Sweet - Low acid",
         desc: "Everything you need for a smooth cold brew at home.A 12 oz bag of our Chiapas coffee ground coarse, a 32 oz glass brewing bottle, and a reusable filter. Steep 12-16 hours, pour over ice, daydream.",
         facts: [
@@ -96,7 +96,7 @@ export const products = [{
         img: "/img/bag-pink.webp",
         alt: "Decaf Single Origin coffee bag",
         card: "card-pink",
-        badge: [["Single origin", "pill-blue"]],
+        badges: [["Single origin", "pill-blue"]],
         notes: "Cocoa - Graham - Caramel",
         desc: "All the flavor, none of the jitters. Our Chiapas single origin, decaffeinated with the chemical-free swiss water process. Cocoa and graham cracker sweetness - perfect for an evening cup.",
         facts: [

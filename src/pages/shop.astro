@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { products } from "../data/products";
+---
+
+<Layout title="shop - Daydream Coffee">
+  <main class="container">
+    <h1 class="section-title">Shop all coffee</h1>
+    <div class="products-grid">
+      {products.map((p) => (
+        <div class="card-top">
+          <span class="pill-row">
+            {p.badges.map(([badgeLabel, badgeStyle]) => (
+              <span class={`pill ${badgeStyle}`}>{badgeLabel}</span>
+            ))}
+          </span>
+          <span class="price">${p.price}</span>
+        </div>
+      ))}
+    </div>
+  </main>
+</Layout>
