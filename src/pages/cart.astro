@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Your Cart - Daydream Coffee">
+  <main class="container">
+    <h1
+      class="section-title"
+      id="cart-heading"
+      style="text-align:left;margin-top:32px;"
+    >
+      Your shopping cart (0)
+    </h1>
+    <div id="cart-items"></div>
+
+    <div class="cart-box" id="cart-box">
+      <div class="cart-total-row">
+        <span id="cart-total">$0</span>
+      </div>
+      <p style="color:var(--muted);margin:8px 0 0;">
+        Free shipping on orders $40+ Shipping and taxes are calculated at
+        checkout.
+      </p>
+    </div>
+
+    <div class="cart-actions">
+      <a class="btn" id="go-checkout" href="/checkout">
+        checkout
+      </a>
+      <a class="btn btn-light" href="/shop">
+        Continue shopping
+      </a>
+    </div>
+  </main>
+</Layout>
